@@ -34,5 +34,9 @@ t3code.override {
       inherit (old) sourceRoot;
       hash = pin.cargoHash;
     };
+    # Compares against /bin/ps, which the darwin build sandbox doesn't expose.
+    checkFlags = (old.checkFlags or [ ]) ++ [
+      "--skip=mac_process_identities::reports_the_same_process_group_and_start_second_as_ps"
+    ];
   });
 }

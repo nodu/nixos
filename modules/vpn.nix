@@ -20,15 +20,15 @@
 
 let
   pname = "nordvpn";
-  version = "6.0.2";
+  version = "6.1.1";
 
   arch = if stdenv.hostPlatform.isAarch64 then "arm64"
          else if stdenv.hostPlatform.isx86_64 then "amd64"
          else throw "nordvpn: unsupported platform ${stdenv.hostPlatform.system}";
 
   hashes = {
-    amd64 = "sha256-gd95B8qM1U4O0ItSId1r4rwqrJxHMAYlv5SUqN6pQ+E=";
-    arm64 = "sha256-dUwNLPY7b/JMUQioE63C91NYlV06mjwOxeWgjc0JZXg=";
+    amd64 = "sha256-ZzV4L4Tts3b97gFFCmQW3Zo81WRcQyB9QkQu/EpcBN4=";
+    arm64 = "sha256-bMOhZFYtBbuP/V6M82a+ZSgHNsnd0fr/PDXovggOAvY=";
   };
 
   nordVPNBase = stdenv.mkDerivation {

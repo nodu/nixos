@@ -64,7 +64,9 @@
     # Fix Nix apps in macOS Spotlight/Dock
     mac-app-util = {
       url = "github:hraban/mac-app-util";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # SBCL < 2.6.6 can't map its heap on macOS 27 ("failed to allocate ... at
+      # 0x300100000"); 26.05 ships 2.6.4. See hraban/mac-app-util#45.
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
     nix-colors.url = "github:misterio77/nix-colors";

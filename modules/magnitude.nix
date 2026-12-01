@@ -10,12 +10,12 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "magnitude";
-  version = "0.2.17";
-  revision = "67";
+  version = "0.3.11";
+  revision = "82";
 
   src = fetchurl {
     url = "https://github.com/magnitudedev/magnitude/releases/download/%40magnitudedev%2Fcli%40${version}/magnitude-desktop_${version}-${revision}_amd64.deb";
-    hash = "sha256-UCKnnsQD2WxRX4FclKhvhAZ1bdD71WWK/B93OWmvxTc=";
+    hash = "sha256-HS9FQWsTqbd6YKynZOaL/idTN66jDXdRVqdidhc7NAA=";
   };
 
   nativeBuildInputs = [ dpkg ];
