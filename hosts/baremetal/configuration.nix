@@ -58,6 +58,12 @@
   # since gdm-password substacks login)
   security.pam.services.gdm-password.fprintAuth = true;
 
+  # gdm 50 never starts X11 sessions here (i3 dies with "Session never
+  # registered"), so use LightDM. No fprint: it blocks the password prompt.
+  services.displayManager.gdm.enable = lib.mkForce false;
+  services.xserver.displayManager.lightdm.enable = true;
+  security.pam.services.lightdm.fprintAuth = false;
+
   # Set a shorter timeout for fprintd on i3lock so password auth doesn't wait 60s
   # The PAM stack is serialized, so fprintd must timeout before password auth is tried
   # See: pam_fprintd(8) - timeout option
