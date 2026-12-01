@@ -10,7 +10,7 @@
 #
 # Usage: update-t3code.sh [--force]   # --force re-pins even if current
 #
-set -euo pipefail
+set -Eeuo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PIN="$REPO_ROOT/modules/t3code.json"

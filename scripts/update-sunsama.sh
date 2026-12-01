@@ -59,9 +59,9 @@ echo "Build ID: $latest_build_id"
 echo "Hash:     $nix_hash"
 
 # Update version, buildId, and hash in sunsama.nix
-sed -i "s/version = \"$current_version\"/version = \"$latest_version\"/" "$SUNSAMA_NIX"
-sed -i "s/buildId = \"[a-z0-9]*\"/buildId = \"$latest_build_id\"/" "$SUNSAMA_NIX"
-sed -i "s|hash = \"sha512-[^\"]*\"|hash = \"${nix_hash}\"|" "$SUNSAMA_NIX"
+perl -pi -e "s/version = \"$current_version\"/version = \"$latest_version\"/" "$SUNSAMA_NIX"
+perl -pi -e "s/buildId = \"[a-z0-9]*\"/buildId = \"$latest_build_id\"/" "$SUNSAMA_NIX"
+perl -pi -e "s|hash = \"sha512-[^\"]*\"|hash = \"${nix_hash}\"|" "$SUNSAMA_NIX"
 
 echo ""
 echo "Updated modules/sunsama.nix:"

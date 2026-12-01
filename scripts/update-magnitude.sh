@@ -63,15 +63,20 @@ backup=$(mktemp)
 cp "$NIX_FILE" "$backup"
 trap 'cp "$backup" "$NIX_FILE"; echo "Failed; restored modules/magnitude.nix" >&2' ERR
 
-sed -i \
+sed -i.bak \
 	-e "s|^  version = \".*\";|  version = \"$latest\";|" \
 	-e "s|^  revision = \".*\";|  revision = \"$revision\";|" \
 	-e "s|^    hash = \"sha256-.*\";|    hash = \"$hash\";|" \
 	"$NIX_FILE"
+rm -f "$NIX_FILE.bak"
 [ "$(field version)" = "$latest" ] && [ "$(field revision)" = "$revision" ] && grep -qF "$hash" "$NIX_FILE"
 
-echo "Building magnitude $latest..."
-nix build --no-link --impure --expr "(import (builtins.getFlake \"path:$REPO_ROOT\").inputs.nixpkgs { system = \"x86_64-linux\"; }).callPackage $NIX_FILE { }"
+if [ "$(nix eval --impure --raw --expr builtins.currentSystem)" = "x86_64-linux" ]; then
+	echo "Building magnitude $latest..."
+	nix build --no-link --impure --expr "(import (builtins.getFlake \"path:$REPO_ROOT\").inputs.nixpkgs { system = \"x86_64-linux\"; }).callPackage $NIX_FILE { }"
+else
+	echo "Skipping build check (needs x86_64-linux); run 'make build' on the Linux host before switching."
+fi
 
 trap - ERR
 rm "$backup"

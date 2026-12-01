@@ -59,11 +59,18 @@ can_build() {
 	{ nix config show system && nix config show extra-platforms; } | tr ' ' '\n' | grep -qx "$1"
 }
 
+buildable=0
+for system in "${SYSTEMS[@]}"; do can_build "$system" && buildable=1; done
+if [ "$buildable" = 0 ]; then
+	echo "This machine can't build any of ${SYSTEMS[*]}; run this on a Linux host (base or baremetal)." >&2
+	exit 0
+fi
+
 backup=$(mktemp -d)
 cp "$FLAKE" "$LOCK" "$PIN" "$backup/"
 trap 'cp "$backup/flake.nix" "$FLAKE"; cp "$backup/flake.lock" "$LOCK"; cp "$backup/opencode.json" "$PIN"; echo "Failed; restored flake.nix, flake.lock and modules/opencode.json" >&2' ERR
 
-sed -i "s|\"github:$GH_REPO/[^\"]*\"|\"github:$GH_REPO/v$target\"|" "$FLAKE"
+perl -pi -e "s|\"github:$GH_REPO/[^\"]*\"|\"github:$GH_REPO/v$target\"|" "$FLAKE"
 grep -q "github:$GH_REPO/v$target\"" "$FLAKE"
 nix flake update opencode --flake "$REPO_ROOT"
 rev=$(jq -r .nodes.opencode.locked.rev "$LOCK")

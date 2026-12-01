@@ -19,7 +19,7 @@ echo "Current version: $current_version"
 # Query the repo index for the latest version (use amd64 listing as reference)
 echo "Checking NordVPN repository..."
 latest_deb=$(curl -sL "$REPO_URL" |
-	grep -oP 'nordvpn_[0-9]+\.[0-9]+\.[0-9]+_amd64\.deb' |
+	grep -oE 'nordvpn_[0-9]+\.[0-9]+\.[0-9]+_amd64\.deb' |
 	sort -V |
 	tail -1)
 
@@ -53,11 +53,11 @@ for arch in amd64 arm64; do
 	echo "  hash: $hash"
 
 	# Update the arch-specific hash in vpn.nix
-	sed -i "s|${arch} = \"sha256-[^\"]*\"|${arch} = \"${hash}\"|" "$VPN_NIX"
+	perl -pi -e "s|${arch} = \"sha256-[^\"]*\"|${arch} = \"${hash}\"|" "$VPN_NIX"
 done
 
 # Update version in vpn.nix
-sed -i "s/version = \"$current_version\"/version = \"$latest_version\"/" "$VPN_NIX"
+perl -pi -e "s/version = \"$current_version\"/version = \"$latest_version\"/" "$VPN_NIX"
 
 echo ""
 echo "Updated modules/vpn.nix:"
