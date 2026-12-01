@@ -1,7 +1,7 @@
 {
-  "version": "2.2.5",
+  "version": "2.4.3",
   "nodeModules": {
-    "x86_64-linux": "sha256-UOVs48Z4yO4TJv859cg89lsul54KB9StTSl/VSQJXmc=",
-    "aarch64-linux": "sha256-INQvojH68t0J1Hc61N1dJvTJzl89afkQNrUcahxOs9g="
+    "x86_64-linux": "sha256-IQmeXlaBODwO8oIGeQuQYiSRRKqVwo2P8UpRsYfFhAg=",
+    "aarch64-linux": "sha256-+LjhxY054MMEG3lmkCk6riPk+x/uGV+j0ZOGEBj9KIQ="
   }
 }
