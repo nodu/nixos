@@ -62,6 +62,10 @@ in
   colorScheme = inputs.nix-colors.colorSchemes.catppuccin-mocha;
 
   home.stateVersion = "23.11";
+
+  # Hide Spotlight's menu bar icon (Raycast owns Cmd+Space). Thaw's Native
+  # hiding method can't switch Spotlight off, so set it in macOS directly.
+  targets.darwin.currentHostDefaults."com.apple.Spotlight".MenuItemHidden = 1;
   home.enableNixpkgsReleaseCheck = false;
 
   xdg.enable = true;

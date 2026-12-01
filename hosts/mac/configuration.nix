@@ -112,7 +112,6 @@ in
           "/Applications/Slack.app"
           "/Applications/Spotify.app"
           "/Applications/Bitwarden.app"
-          "/System/Applications/Games.app"
         ];
 
         persistent-others = [
