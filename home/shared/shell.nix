@@ -125,12 +125,16 @@
         '')
       (lib.mkOrder 1500
         ''
-          # Run git status checks asynchronously -- results print below prompt when ready
-          {
-            check_git_status ~/repos
-            check_git_status ~/.config #nvim
-          } &
-          disown
+          # Run git status checks asynchronously -- results print below prompt when ready.
+          # Only on a real terminal: apps that capture the shell env (T3 Code) otherwise
+          # get this output spliced into env var values.
+          if [[ -t 1 ]]; then
+            {
+              check_git_status ~/repos
+              check_git_status ~/.config #nvim
+            } &
+            disown
+          fi
         '')
     ];
   };

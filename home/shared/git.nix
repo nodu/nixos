@@ -58,6 +58,9 @@
       };
       credential.helper = "store"; # want to make this more secure
       branch.autosetuprebase = "always";
+      # Only track a remote branch with the same name. A branch cut from
+      # origin/main gets no upstream, so push.default = "tracking" can't push it to main.
+      branch.autoSetupMerge = "simple";
       color.ui = true;
       github.user = "nodu";
       push.default = "tracking";
