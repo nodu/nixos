@@ -5,7 +5,7 @@
     # Pin our primary nixpkgs repository. This is the main nixpkgs repository
     # we'll use for our configurations. Be very careful changing this because
     # it'll impact your entire system.
-    nixpkgs.url = "github:nixos/nixpkgs/release-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
     # We use the unstable nixpkgs repo for some packages.
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
@@ -101,7 +101,7 @@
     # with "Export named 'extension' not found in module 'ws'"; the upstream
     # release binary of 2.2.7 runs fine. Retry on the next release.
     opencode = {
-      url = "github:anomalyco/opencode/56ec471ee6ecd3faa766e4e915cf216501704d0c";
+      url = "github:anomalyco/opencode/v2.4.3";
     };
   };
 
@@ -180,7 +180,10 @@
         };
 
       # handy is x86_64-only
-      handy = inputs.handy.packages."x86_64-linux".default;
+      # Upstream links -lsqlite3 without sqlite in buildInputs (as of e95d488).
+      handy = inputs.handy.packages."x86_64-linux".default.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ nixpkgs-unstable.legacyPackages."x86_64-linux".sqlite ];
+      });
 
       # Upstream's opencode with our node_modules hash from modules/opencode.json.
       opencodePackages = system:
